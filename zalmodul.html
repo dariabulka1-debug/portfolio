@@ -1,0 +1,264 @@
+to nie lepsze? import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+
+export default function PortfolioPage() {
+  const [dark, setDark] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
+
+  const projects = [
+    {
+      title: "Kampania społeczna — Instagram",
+      description:
+        "Projekt kampanii społecznej realizowany w 2-osobowym zespole w ramach pracy zaliczeniowej. Odpowiadałam za część wizualną oraz spójność komunikacji publikowanej na Instagramie.",
+      tech: ["Social Media", "Canva / Figma", "Content Design"],
+    },
+    {
+      title: "Landing Page",
+      description:
+        "Responsywna strona promocyjna wykonana w HTML i CSS z naciskiem na czytelny układ i nowoczesny wygląd.",
+      tech: ["HTML", "CSS", "Responsive Design"],
+    },
+    {
+      title: "Portfolio Website",
+      description:
+        "Osobista wizytówka online stworzona jako projekt zaliczeniowy dla specjalizacji web development.",
+      tech: ["React", "Tailwind", "UI/UX"],
+    },
+  ];
+
+  const skills = [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "React",
+    "Git / GitHub",
+    "Responsive Web Design",
+  ];
+
+  const themeBg = dark ? "bg-slate-950 text-slate-100" : "bg-white text-slate-900";
+  const cardBg = dark ? "bg-slate-900 border-slate-800" : "bg-slate-100 border-slate-200";
+  const muted = dark ? "text-slate-300" : "text-slate-600";
+
+  return (
+    <div className={`min-h-screen scroll-smooth transition-colors duration-500 ${themeBg} selection:bg-sky-400 selection:text-slate-950`}>
+      <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-4xl">
+        <div
+          className={`backdrop-blur-xl border rounded-2xl px-6 py-4 shadow-lg transition-colors duration-500 ${
+            dark
+              ? "bg-slate-950/80 border-slate-800"
+              : "bg-white/80 border-slate-200"
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-11 h-11 rounded-xl border border-slate-700 flex items-center justify-center text-sky-400 font-semibold">
+                DB
+              </div>
+
+              <div>
+                <p className="font-semibold leading-none">Daria Bułka</p>
+                <p className="text-xs text-slate-400 mt-1">
+                  Junior Frontend Developer
+                </p>
+              </div>
+            </div>
+
+            <div className="hidden md:flex items-center gap-8 text-sm">
+              <a href="#about" className="hover:text-sky-400 transition">
+                O mnie
+              </a>
+              <a href="#projects" className="hover:text-sky-400 transition">
+                Projekty
+              </a>
+              <a href="#contact" className="hover:text-sky-400 transition">
+                Kontakt
+              </a>
+
+              <button
+                onClick={() => setDark(!dark)}
+                className={`px-3 py-2 rounded-xl border transition-all duration-300 hover:scale-105 ${
+                  dark
+                    ? "border-slate-700 hover:border-sky-400"
+                    : "border-slate-300 hover:border-sky-500"
+                }`}
+              >
+                {dark ? "🌙" : "☀️"}
+              </button>
+            </div>
+
+            <div className="md:hidden flex items-center gap-3">
+              <button
+                onClick={() => setDark(!dark)}
+                className={`px-3 py-2 rounded-xl border transition-all duration-300 ${
+                  dark
+                    ? "border-slate-700 hover:border-sky-400"
+                    : "border-slate-300 hover:border-sky-500"
+                }`}
+              >
+                {dark ? "🌙" : "☀️"}
+              </button>
+
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                className={`p-2 rounded-xl border transition-all duration-300 ${
+                  dark
+                    ? "border-slate-700 hover:border-sky-400"
+                    : "border-slate-300 hover:border-sky-500"
+                }`}
+              >
+                {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
+          </div>
+
+          {menuOpen && (
+            <div
+              className={`md:hidden mt-4 pt-4 border-t flex flex-col gap-4 text-sm ${
+                dark ? "border-slate-800" : "border-slate-200"
+              }`}
+            >
+              <a
+                href="#about"
+                onClick={() => setMenuOpen(false)}
+                className="hover:text-sky-400 transition"
+              >
+                O mnie
+              </a>
+
+              <a
+                href="#projects"
+                onClick={() => setMenuOpen(false)}
+                className="hover:text-sky-400 transition"
+              >
+                Projekty
+              </a>
+
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className="hover:text-sky-400 transition"
+              >
+                Kontakt
+              </a>
+            </div>
+          )}
+        </div>
+      </header>
+
+      <main>
+        <section className="max-w-6xl mx-auto px-6 min-h-[90vh] flex items-center">
+          <div className="grid md:grid-cols-2 gap-16 items-center w-full">
+            <div>
+              <div className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-2xl border border-slate-700 text-sky-400 font-bold text-lg hover:rotate-3 hover:scale-105 transition-transform duration-300">
+                DB
+              </div>
+
+              <p className="text-sky-400 mb-4 tracking-widest uppercase text-sm">
+                Junior Frontend Developer
+              </p>
+
+              <h2 className="text-5xl md:text-6xl font-bold leading-tight mb-6 tracking-tight bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
+                Tworzę proste i funkcjonalne rozwiązania webowe.
+              </h2>
+
+              <p className={`${muted} text-lg leading-relaxed max-w-xl mb-4`}>
+                Studentka informatyki rozwijająca się w kierunku frontend developmentu. Tworzę nowoczesne i czytelne strony internetowe w HTML, CSS i JavaScript.
+              </p>
+
+              <p className="text-sky-400 font-medium mb-8">
+                Łączę estetykę z funkcjonalnością.
+              </p>
+
+              <div className="flex flex-wrap gap-4">
+                <a href="#projects" className="bg-sky-400 text-slate-950 px-6 py-3 rounded-2xl font-medium hover:bg-sky-300 hover:shadow-lg hover:shadow-sky-400/20 transition-all duration-300 active:scale-95">
+                  Zobacz projekty
+                </a>
+
+                <a href="#contact" className="border border-slate-700 px-6 py-3 rounded-2xl hover:border-sky-400 hover:text-sky-400 transition-all duration-300 active:scale-95">
+                  Kontakt
+                </a>
+              </div>
+            </div>
+
+            <div className="flex justify-center">
+              <div className={`w-80 h-80 rounded-[2rem] border flex items-center justify-center shadow-2xl transition-colors duration-500 ${dark ? "bg-gradient-to-br from-sky-400/20 to-slate-800 border-slate-700" : "bg-gradient-to-br from-sky-100 to-slate-200 border-slate-300"}`}>
+                <div className="text-left font-mono text-sm">
+                  <p className="text-slate-400 mb-2">const developer =</p>
+                  <div className={`${cardBg} border rounded-2xl p-6 transition-colors duration-500`}>
+                    <p>name: <span className="text-sky-400">"Daria"</span></p>
+                    <p>role: <span className="text-sky-400">"Frontend"</span></p>
+                    <p>focus: <span className="text-sky-400">"UI & Web"</span></p>
+                    <p>status: <span className="text-green-400">"learning"</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="max-w-5xl mx-auto px-6 py-28 md:py-32">
+          <p className="text-sky-400 uppercase tracking-widest text-sm mb-3">O mnie</p>
+          <h3 className="text-4xl font-bold mb-8">Kilka słów o mnie</h3>
+
+          <div className={`${cardBg} border rounded-3xl p-8 md:p-10 transition-colors duration-500`}>
+            <p className={muted + " text-lg leading-relaxed"}>
+              Jestem studentką informatyki rozwijającą się w kierunku frontend developmentu. Interesuje mnie tworzenie nowoczesnych i czytelnych interfejsów oraz rozwijanie praktycznych umiejętności poprzez własne projekty.
+            </p>
+          </div>
+        </section>
+
+        <section id="skills" className="max-w-5xl mx-auto px-6 py-28 md:py-32">
+          <p className="text-sky-400 uppercase tracking-widest text-sm mb-3">Umiejętności</p>
+          <h3 className="text-4xl font-bold mb-14 md:mb-16">Technologie</h3>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+            {skills.map((skill) => (
+              <div key={skill} className={`${cardBg} border rounded-2xl p-6 hover:scale-[1.02] hover:border-sky-400 transition-all duration-300`}>
+                {skill}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="projects" className="max-w-6xl mx-auto px-6 py-28 md:py-32">
+          <p className="text-sky-400 uppercase tracking-widest text-sm mb-3">Portfolio</p>
+          <h3 className="text-4xl font-bold mb-14 md:mb-16">Wybrane projekty</h3>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {projects.map((project) => (
+              <div key={project.title} className={`${cardBg} border rounded-3xl overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl`}>
+                <div className="h-40 bg-gradient-to-br from-sky-400/20 to-slate-800" />
+                <div className="p-6">
+                  <h4 className="text-xl font-semibold mb-2 group-hover:text-sky-400 transition">
+                    {project.title}
+                  </h4>
+                  <p className={muted + " text-sm"}>{project.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="max-w-5xl mx-auto px-6 py-28 md:py-32">
+          <div className={`${cardBg} border rounded-3xl p-10 text-center transition-colors duration-500 backdrop-blur-sm`}>
+            <p className="text-sky-400 uppercase tracking-widest text-sm mb-3">Kontakt</p>
+            <h3 className="text-4xl font-bold mb-6">Skontaktuj się ze mną</h3>
+
+            <div className="space-y-2">
+              <p className={muted}>📧 daria.bulka@gmail.com</p>
+              <p className={muted}>💼 LinkedIn / GitHub</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className={`border-t py-8 text-center text-sm transition-colors duration-500 ${dark ? "border-slate-800 text-slate-500" : "border-slate-200 text-slate-500"}`}>
+        © 2026 Daria Bułka — Portfolio
+      </footer>
+    </div>
+  );
+}
