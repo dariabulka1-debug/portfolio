@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="pl" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daria Bułka — Junior Frontend Developer</title>
-  
+
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Portfolio Darii Bułki - Junior Frontend Developer. Studentka informatyki tworząca nowoczesne, responsywne i funkcjonalne strony internetowe.">
-  <meta name="keywords" content="Daria Bułka, frontend, junior developer, web development, html, css, javascript, react, projekt zaliczeniowy">
+  <meta name="description"
+    content="Portfolio Darii Bułki - Junior Frontend Developer. Studentka informatyki tworząca nowoczesne, responsywne i funkcjonalne strony internetowe.">
+  <meta name="keywords"
+    content="Daria Bułka, frontend, junior developer, web development, html, css, javascript, react, projekt zaliczeniowy">
   <meta name="author" content="Daria Bułka">
-  
+
   <!-- Open Graph -->
   <meta property="og:title" content="Daria Bułka — Junior Frontend Developer">
   <meta property="og:description" content="Portfolio i wybrane projekty z zakresu web developmentu.">
@@ -18,8 +21,10 @@
   <!-- Google Fonts (Outfit & JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -46,10 +51,10 @@
       }
     }
   </script>
-  
+
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  
+
   <!-- Alpine.js -->
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
@@ -68,32 +73,49 @@
       .glass-nav {
         @apply bg-white/70 border border-slate-200/40 backdrop-blur-2xl shadow-md dark:bg-slate-950/75 dark:border-slate-800/40;
       }
+
+      .reveal-section {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+      }
+      .reveal-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
-<body x-data="{ dark: true, menuOpen: false }" 
-      x-init="
+
+<body x-data="{ dark: true, menuOpen: false }" x-init="
         $watch('dark', val => document.documentElement.classList.toggle('dark', val));
         document.documentElement.classList.toggle('dark', dark);
         lucide.createIcons();
       "
-      class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-500 font-sans selection:bg-sky-400 selection:text-slate-950 relative overflow-x-hidden">
+  class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-500 font-sans selection:bg-sky-400 selection:text-slate-950 relative overflow-x-hidden">
 
   <!-- Glow Background Blobs -->
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
-    <div class="absolute top-[-10%] left-[-5%] w-[45vw] h-[45vw] rounded-full bg-sky-500/10 dark:bg-sky-500/10 blur-[100px] animate-blob"></div>
-    <div class="absolute top-[40%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-indigo-500/5 dark:bg-indigo-500/10 blur-[130px] animate-blob" style="animation-delay: -3s;"></div>
-    <div class="absolute bottom-[5%] left-[10%] w-[40vw] h-[40vw] rounded-full bg-sky-400/5 dark:bg-sky-500/5 blur-[120px] animate-blob" style="animation-delay: -6s;"></div>
+    <div
+      class="absolute top-[-10%] left-[-5%] w-[45vw] h-[45vw] rounded-full bg-sky-500/10 dark:bg-sky-500/10 blur-[100px] animate-blob">
+    </div>
+    <div
+      class="absolute top-[40%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-indigo-500/5 dark:bg-indigo-500/10 blur-[130px] animate-blob"
+      style="animation-delay: -3s;"></div>
+    <div
+      class="absolute bottom-[5%] left-[10%] w-[40vw] h-[40vw] rounded-full bg-sky-400/5 dark:bg-sky-500/5 blur-[120px] animate-blob"
+      style="animation-delay: -6s;"></div>
   </div>
 
   <!-- HEADER / FLOATING NAVIGATION -->
   <header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-4xl">
     <div class="glass-nav rounded-2xl px-6 py-4 transition-all duration-300">
       <div class="flex items-center justify-between">
-        
+
         <!-- Brand / Name -->
         <a href="#" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-white font-bold tracking-tight shadow-md group-hover:rotate-6 transition-all duration-300">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-white font-bold tracking-tight shadow-md group-hover:rotate-6 transition-all duration-300">
             DB
           </div>
           <div>
@@ -108,14 +130,14 @@
           <a href="#skills" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Umiejętności</a>
           <a href="#projects" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Projekty</a>
           <a href="#contact" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Kontakt</a>
-          
+
           <!-- Divider -->
           <span class="w-[1px] h-5 bg-slate-200 dark:bg-slate-800"></span>
 
           <!-- Dark Mode Toggle Button -->
-          <button @click="dark = !dark; setTimeout(() => lucide.createIcons(), 50)" 
-                  class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-sky-500 dark:hover:border-sky-400 hover:text-sky-500 dark:hover:text-sky-400 transition-all duration-300 active:scale-95"
-                  aria-label="Zmień motyw">
+          <button @click="dark = !dark; setTimeout(() => lucide.createIcons(), 50)"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-sky-500 dark:hover:border-sky-400 hover:text-sky-500 dark:hover:text-sky-400 transition-all duration-300 active:scale-95"
+            aria-label="Zmień motyw">
             <template x-if="dark">
               <i data-lucide="sun" class="w-4 h-4 text-sky-400 animate-pulse-slow"></i>
             </template>
@@ -127,9 +149,9 @@
 
         <!-- Mobile Action Buttons -->
         <div class="md:hidden flex items-center gap-2">
-          <button @click="dark = !dark; setTimeout(() => lucide.createIcons(), 50)" 
-                  class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-400"
-                  aria-label="Zmień motyw">
+          <button @click="dark = !dark; setTimeout(() => lucide.createIcons(), 50)"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-400"
+            aria-label="Zmień motyw">
             <template x-if="dark">
               <i data-lucide="sun" class="w-4 h-4 text-sky-400"></i>
             </template>
@@ -138,9 +160,9 @@
             </template>
           </button>
 
-          <button @click="menuOpen = !menuOpen; setTimeout(() => lucide.createIcons(), 50)" 
-                  class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-400"
-                  aria-label="Otwórz menu">
+          <button @click="menuOpen = !menuOpen; setTimeout(() => lucide.createIcons(), 50)"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-400"
+            aria-label="Otwórz menu">
             <template x-if="!menuOpen">
               <i data-lucide="menu" class="w-4 h-4"></i>
             </template>
@@ -152,57 +174,67 @@
       </div>
 
       <!-- Mobile Dropdown Menu -->
-      <div x-show="menuOpen" 
-           x-transition:enter="transition ease-out duration-200"
-           x-transition:enter-start="opacity-0 -translate-y-4"
-           x-transition:enter-end="opacity-100 translate-y-0"
-           x-transition:leave="transition ease-in duration-150"
-           x-transition:leave-start="opacity-100 translate-y-0"
-           x-transition:leave-end="opacity-0 -translate-y-4"
-           class="md:hidden mt-4 pt-4 border-t border-slate-200/50 dark:border-slate-800/50 flex flex-col gap-4 text-sm font-medium">
-        <a href="#about" @click="menuOpen = false" class="py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-sky-400 transition-colors">O mnie</a>
-        <a href="#skills" @click="menuOpen = false" class="py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-sky-400 transition-colors">Umiejętności</a>
-        <a href="#projects" @click="menuOpen = false" class="py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-sky-400 transition-colors">Projekty</a>
-        <a href="#contact" @click="menuOpen = false" class="py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-sky-400 transition-colors">Kontakt</a>
+      <div x-show="menuOpen" x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-4"
+        class="md:hidden mt-4 pt-4 border-t border-slate-200/50 dark:border-slate-800/50 flex flex-col gap-4 text-sm font-medium">
+        <a href="#about" @click="menuOpen = false"
+          class="py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-sky-400 transition-colors">O
+          mnie</a>
+        <a href="#skills" @click="menuOpen = false"
+          class="py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-sky-400 transition-colors">Umiejętności</a>
+        <a href="#projects" @click="menuOpen = false"
+          class="py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-sky-400 transition-colors">Projekty</a>
+        <a href="#contact" @click="menuOpen = false"
+          class="py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-sky-400 transition-colors">Kontakt</a>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT -->
   <main class="relative z-10">
-    
+
     <!-- HERO SECTION -->
-    <section class="max-w-6xl mx-auto px-6 pt-40 pb-24 flex items-center justify-center min-h-screen">
-      <div class="flex flex-col md:flex-row gap-16 items-center w-full">
-        
+    <section class="max-w-6xl mx-auto px-6 pt-32 pb-20 flex items-center justify-center min-h-screen reveal-section">
+      <div class="flex flex-col md:flex-row gap-12 items-center w-full">
+
         <!-- Left Side: Main Text & CTA -->
         <div class="flex-1 text-left space-y-8">
           <div class="flex flex-wrap items-center gap-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sky-500/20 bg-sky-500/5 text-sky-500 font-medium text-xs tracking-wider uppercase">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sky-500/20 bg-sky-500/5 text-sky-500 font-medium text-xs tracking-wider uppercase">
               <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
               Junior Frontend Developer
             </div>
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-500 font-medium text-xs tracking-wider uppercase">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-500 font-medium text-xs tracking-wider uppercase">
               Available for internship / freelance
             </div>
           </div>
 
-          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] text-slate-900 dark:text-white">
-            Tworzę proste i <br class="hidden sm:inline">
-            <span class="bg-gradient-to-r from-sky-400 via-sky-500 to-indigo-500 bg-clip-text text-transparent">funkcjonalne</span> rozwiązania webowe.
+          <h1
+            class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] text-slate-900 dark:text-white">
+            Tworzę nowoczesne<br class="hidden sm:inline">
+            <span
+              class="bg-gradient-to-r from-sky-400 via-sky-500 to-indigo-500 bg-clip-text text-transparent">i funkcjonalne</span>
+            rozwiązania webowe.
           </h1>
 
           <p class="text-slate-600 dark:text-slate-300 text-lg sm:text-xl leading-relaxed max-w-2xl font-light">
-            Jestem studentką informatyki specjalizującą się w web developmencie i frontendzie. Tworzę nowoczesne, responsywne interfejsy z naciskiem na UX, estetykę i czytelny kod.
+            Jestem studentką informatyki specjalizującą się w web developmencie i frontendzie. Tworzę nowoczesne,
+            responsywne interfejsy z naciskiem na UX, estetykę i czytelny kod.
           </p>
 
           <div class="flex flex-wrap gap-4 pt-4">
-            <a href="#projects" class="inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-600 text-white px-7 py-3.5 rounded-xl font-medium shadow-lg shadow-sky-500/20 hover:shadow-xl hover:shadow-sky-500/30 hover:scale-[1.02] active:scale-95 transition-all duration-300">
+            <a href="#projects"
+              class="inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-600 text-white px-7 py-3.5 rounded-xl font-medium shadow-lg shadow-sky-500/20 hover:shadow-xl hover:shadow-sky-500/30 hover:scale-[1.02] active:scale-95 transition-all duration-300">
               <span>Zobacz projekty</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
 
-            <a href="#contact" class="inline-flex items-center gap-2 border border-slate-200 dark:border-slate-800 bg-white/5 px-7 py-3.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 hover:border-sky-500 dark:hover:border-sky-400 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100/10 active:scale-95 transition-all duration-300">
+            <a href="#contact"
+              class="inline-flex items-center gap-2 border border-slate-200 dark:border-slate-800 bg-white/5 px-7 py-3.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 hover:border-sky-500 dark:hover:border-sky-400 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100/10 active:scale-95 transition-all duration-300">
               <span>Napisz do mnie</span>
               <i data-lucide="mail" class="w-4 h-4"></i>
             </a>
@@ -211,33 +243,41 @@
 
         <!-- Right Side: Personal Photo with Code Background -->
         <div class="flex-1 flex justify-center md:justify-end w-full relative z-10">
-          
+
           <!-- Zachowany subtelny kod w tle (Code background) -->
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] -z-10 opacity-[0.04] dark:opacity-[0.07] font-mono text-[10px] sm:text-xs leading-[2.5] pointer-events-none select-none flex flex-col justify-center text-sky-500 whitespace-pre" style="mask-image: radial-gradient(circle, black 40%, transparent 70%); -webkit-mask-image: radial-gradient(circle, black 40%, transparent 70%);">
-const developer = {
-  name: "Daria",
-  role: "Frontend Developer",
-  focus: ["UI/UX", "Clean Code"],
-  stack: ["HTML", "CSS", "JS", "React"],
-  status: "learning & building",
-  init() {
-    this.createBeautifulInterfaces();
-  }
-};
+          <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] -z-10 opacity-[0.04] dark:opacity-[0.07] font-mono text-[10px] sm:text-xs leading-[2.5] pointer-events-none select-none flex flex-col justify-center text-sky-500 whitespace-pre"
+            style="mask-image: radial-gradient(circle, black 40%, transparent 70%); -webkit-mask-image: radial-gradient(circle, black 40%, transparent 70%);">
+            const developer = {
+            name: "Daria",
+            role: "Frontend Developer",
+            focus: ["UI/UX", "Clean Code"],
+            stack: ["HTML", "CSS", "JS", "React"],
+            status: "learning & building",
+            init() {
+            this.createBeautifulInterfaces();
+            }
+            };
           </div>
 
           <div class="relative group w-full max-w-[380px] xl:max-w-[420px]">
             <!-- Delikatny blue glow pod zdjęciem -->
-            <div class="absolute -inset-4 bg-sky-500/20 blur-[50px] rounded-full group-hover:bg-sky-500/30 transition-colors duration-700 -z-10"></div>
-            
+            <div
+              class="absolute -inset-4 bg-sky-500/20 blur-[50px] rounded-full group-hover:bg-sky-500/30 transition-colors duration-700 -z-10">
+            </div>
+
             <!-- Tylko jedna subtelna neonowa ramka i mniejszy padding (brak p-2) -->
-            <div class="relative w-full rounded-[2.5rem] border border-sky-400/30 shadow-[0_0_30px_-5px_rgba(56,189,248,0.25)] bg-slate-900/50 backdrop-blur-sm overflow-hidden group-hover:border-sky-400/60 transition-colors duration-500">
-              
+            <div
+              class="relative w-full rounded-[2.5rem] border border-sky-400/30 shadow-[0_0_30px_-5px_rgba(56,189,248,0.25)] bg-slate-900/50 backdrop-blur-sm overflow-hidden group-hover:border-sky-400/60 transition-colors duration-500">
+
               <!-- Zdjęcie dopasowane na pełną szerokość z łagodnym przybliżeniem na hover -->
-              <img src="./zdjecie.png" alt="Daria Bułka" class="w-full h-auto object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-700">
-              
+              <img src="./zdjecie.png" alt="Daria Bułka"
+                class="w-full h-auto object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-700">
+
               <!-- Dolny gradient blendujący zdjęcie z ciemnym motywem -->
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 pointer-events-none">
+              </div>
             </div>
           </div>
         </div>
@@ -246,21 +286,24 @@ const developer = {
     </section>
 
     <!-- ABOUT SECTION -->
-    <section id="about" class="max-w-4xl mx-auto px-6 py-24 md:py-32 scroll-mt-20">
+    <section id="about" class="max-w-4xl mx-auto px-6 py-20 md:py-28 scroll-mt-20 reveal-section">
       <div class="space-y-4 text-center md:text-left">
         <p class="text-sky-500 font-semibold uppercase tracking-widest text-xs">O mnie</p>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Kilka słów o mojej pasji</h2>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Moje podejście</h2>
       </div>
 
-      <div class="mt-10 glass-card rounded-3xl p-8 md:p-10 border-slate-200/60 dark:border-slate-800/80 shadow-md hover:shadow-xl transition-all-custom">
+      <div
+        class="mt-10 glass-card rounded-3xl p-8 md:p-10 border-slate-200/60 dark:border-slate-800/80 shadow-md hover:shadow-xl transition-all-custom">
         <div class="grid md:grid-cols-12 gap-8 items-center">
           <div class="md:col-span-8 space-y-4 text-center md:text-left">
             <p class="text-slate-600 dark:text-slate-300 text-xl leading-relaxed font-light">
-              Jestem studentką informatyki ze specjalizacją web development. Tworzę nowoczesne i responsywne interfejsy z naciskiem na UX, estetykę i czytelny kod. Rozwijam się w kierunku Reacta i nowoczesnych technologii frontendowych.
+              Frontend pozwala mi łączyć estetykę z programowaniem. Lubię tworzyć nowoczesne, przejrzyste interfejsy i rozwijać umiejętności w React oraz projektowaniu UX/UI.
+              Zwracam uwagę na responsywność i wygodę użytkownika.
             </p>
           </div>
           <div class="md:col-span-4 flex justify-center">
-            <div class="w-32 h-32 rounded-3xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center shadow-2xl shadow-sky-500/30 text-white font-extrabold text-5xl transform -rotate-3 hover:rotate-0 transition-all duration-300">
+            <div
+              class="w-32 h-32 rounded-3xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center shadow-2xl shadow-sky-500/30 text-white font-extrabold text-5xl transform -rotate-3 hover:rotate-0 transition-all duration-300">
               DB
             </div>
           </div>
@@ -269,22 +312,25 @@ const developer = {
     </section>
 
     <!-- SKILLS SECTION -->
-    <section id="skills" class="max-w-5xl mx-auto px-6 py-24 md:py-32 scroll-mt-20">
+    <section id="skills" class="max-w-5xl mx-auto px-6 py-20 md:py-28 scroll-mt-20 reveal-section">
       <div class="text-center space-y-4">
         <p class="text-sky-500 font-semibold uppercase tracking-widest text-xs">Umiejętności</p>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Technologie i Narzędzia</h2>
-        <p class="text-slate-500 max-w-xl mx-auto text-sm">W codziennej pracy i projektach akademickich chętnie korzystam ze sprawdzonych standardów tworzenia stron.</p>
+        <p class="text-slate-500 max-w-xl mx-auto text-sm"></p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mt-12">
-        
+
         <!-- Skill 1: HTML5 -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
           <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-500 group-hover:scale-110 transition-transform">
+            <div
+              class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-500 group-hover:scale-110 transition-transform">
               <i data-lucide="code" class="w-5 h-5"></i>
             </div>
-            <span class="text-[10px] font-bold text-orange-500 uppercase tracking-widest bg-orange-500/5 px-2 py-0.5 rounded-full">Zaawansowany</span>
+            <span
+              class="text-[10px] font-bold text-orange-500 uppercase tracking-widest bg-orange-500/5 px-2 py-0.5 rounded-full">Zaawansowany</span>
           </div>
           <div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">HTML5</h3>
@@ -293,12 +339,15 @@ const developer = {
         </div>
 
         <!-- Skill 2: CSS3 -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
           <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-500 group-hover:scale-110 transition-transform">
+            <div
+              class="w-10 h-10 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-500 group-hover:scale-110 transition-transform">
               <i data-lucide="palette" class="w-5 h-5"></i>
             </div>
-            <span class="text-[10px] font-bold text-sky-500 uppercase tracking-widest bg-sky-500/5 px-2 py-0.5 rounded-full">Zaawansowany</span>
+            <span
+              class="text-[10px] font-bold text-sky-500 uppercase tracking-widest bg-sky-500/5 px-2 py-0.5 rounded-full">Zaawansowany</span>
           </div>
           <div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">CSS3 / Tailwind</h3>
@@ -307,12 +356,15 @@ const developer = {
         </div>
 
         <!-- Skill 3: JavaScript -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
           <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center text-yellow-500 group-hover:scale-110 transition-transform">
+            <div
+              class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center text-yellow-500 group-hover:scale-110 transition-transform">
               <i data-lucide="terminal" class="w-5 h-5"></i>
             </div>
-            <span class="text-[10px] font-bold text-yellow-500 uppercase tracking-widest bg-yellow-500/5 px-2 py-0.5 rounded-full">Średni</span>
+            <span
+              class="text-[10px] font-bold text-yellow-500 uppercase tracking-widest bg-yellow-500/5 px-2 py-0.5 rounded-full">Średni</span>
           </div>
           <div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">JavaScript (ES6+)</h3>
@@ -321,12 +373,15 @@ const developer = {
         </div>
 
         <!-- Skill 4: React -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
           <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 group-hover:scale-110 transition-transform">
+            <div
+              class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 group-hover:scale-110 transition-transform">
               <i data-lucide="cpu" class="w-5 h-5"></i>
             </div>
-            <span class="text-[10px] font-bold text-cyan-500 uppercase tracking-widest bg-cyan-500/5 px-2 py-0.5 rounded-full">Średni</span>
+            <span
+              class="text-[10px] font-bold text-cyan-500 uppercase tracking-widest bg-cyan-500/5 px-2 py-0.5 rounded-full">Średni</span>
           </div>
           <div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">React</h3>
@@ -335,12 +390,15 @@ const developer = {
         </div>
 
         <!-- Skill 5: Git / GitHub -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
           <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500 group-hover:scale-110 transition-transform">
+            <div
+              class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500 group-hover:scale-110 transition-transform">
               <i data-lucide="git-merge" class="w-5 h-5"></i>
             </div>
-            <span class="text-[10px] font-bold text-purple-500 uppercase tracking-widest bg-purple-500/5 px-2 py-0.5 rounded-full">Średni</span>
+            <span
+              class="text-[10px] font-bold text-purple-500 uppercase tracking-widest bg-purple-500/5 px-2 py-0.5 rounded-full">Średni</span>
           </div>
           <div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Git / GitHub</h3>
@@ -349,12 +407,15 @@ const developer = {
         </div>
 
         <!-- Skill 6: UI/UX Design -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.03] hover:border-sky-500/50 hover:shadow-sky-500/5 hover:shadow-lg transition-all duration-300 group">
           <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-500 group-hover:scale-110 transition-transform">
+            <div
+              class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-500 group-hover:scale-110 transition-transform">
               <i data-lucide="layers" class="w-5 h-5"></i>
             </div>
-            <span class="text-[10px] font-bold text-pink-500 uppercase tracking-widest bg-pink-500/5 px-2 py-0.5 rounded-full">Podstawy</span>
+            <span
+              class="text-[10px] font-bold text-pink-500 uppercase tracking-widest bg-pink-500/5 px-2 py-0.5 rounded-full">Podstawy</span>
           </div>
           <div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">UI/UX & Canva/Figma</h3>
@@ -366,37 +427,50 @@ const developer = {
     </section>
 
     <!-- PORTFOLIO / PROJECTS SECTION -->
-    <section id="projects" class="max-w-6xl mx-auto px-6 py-24 md:py-32 scroll-mt-20">
+    <section id="projects" class="max-w-6xl mx-auto px-6 py-20 md:py-28 scroll-mt-20 reveal-section">
       <div class="space-y-4 text-center md:text-left">
         <p class="text-sky-500 font-semibold uppercase tracking-widest text-xs">Portfolio</p>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Wybrane projekty akademickie i własne</h2>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Wybrane projekty frontendowe i kreatywne</h2>
       </div>
 
       <div class="grid md:grid-cols-3 gap-8 mt-12">
-        
+
         <!-- Project 1: Kampania Społeczna -->
-        <div class="glass-card rounded-3xl overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col h-full border-slate-200/60 dark:border-slate-800/80">
+        <div
+          class="glass-card rounded-3xl overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col h-full border-slate-200/60 dark:border-slate-800/80">
           <div class="h-56 relative overflow-hidden flex items-center justify-center bg-slate-100 dark:bg-slate-800">
-            <img src="./Instagram.png" alt="Invisible Load" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <img src="./Instagram.png" alt="Invisible Load"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
           </div>
           <div class="p-6 flex flex-col justify-between flex-grow">
             <div class="space-y-3">
-              <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
+              <h3
+                class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
                 Invisible Load — Kampania na Instagramie
               </h3>
               <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed font-light">
-                Projekt kampanii społecznej zrealizowany w dwuosobowym zespole w ramach pracy zaliczeniowej. Odpowiadałam za całościową identyfikację wizualną oraz spójność komunikacji.
+                Projekt kampanii społecznej realizowany w dwuosobowym zespole. Odpowiadałam za
+                identyfikację wizualną, projekt materiałów oraz spójność komunikacji marki w
+                mediach społecznościowych.
               </p>
             </div>
-            
+
             <div class="mt-6 space-y-5 flex flex-col h-full justify-end">
               <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Social Media</span>
-                <span class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Canva / Figma</span>
-                <span class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Content Design</span>
+                <span
+                  class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Social
+                  Media</span>
+                <span
+                  class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Canva
+                  / Figma</span>
+                <span
+                  class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Content
+                  Design</span>
               </div>
-              <a href="#" class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white hover:text-sky-500 dark:hover:text-sky-400 transition-colors mt-auto">
+              <a href="https://www.figma.com/design/zMCStFnpn6qazdojnr05B3/Zaliczenie-z-grafiki-2D?node-id=151-15&t=kja7jgrpq1BfBxhT-1"
+                class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white hover:text-sky-500 dark:hover:text-sky-400 transition-colors mt-auto"
+                target="_blank" rel="noreferrer">
                 Zobacz projekt <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
             </div>
@@ -404,28 +478,39 @@ const developer = {
         </div>
 
         <!-- Project 2: Aplikacja Algorytmy -->
-        <div class="glass-card rounded-3xl overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col h-full border-slate-200/60 dark:border-slate-800/80">
+        <div
+          class="glass-card rounded-3xl overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col h-full border-slate-200/60 dark:border-slate-800/80">
           <div class="h-56 relative overflow-hidden flex items-center justify-center bg-slate-100 dark:bg-slate-800">
-            <img src="./Algorytmy.png" alt="Aplikacja Algorytmy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <img src="./Algorytmy.png" alt="Aplikacja Algorytmy"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
           </div>
           <div class="p-6 flex flex-col justify-between flex-grow">
             <div class="space-y-3">
-              <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
+              <h3
+                class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
                 Aplikacja Edukacyjna "Algorytmy"
               </h3>
               <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed font-light">
-                Autorska aplikacja, która uczy, tłumaczy i w przystępny sposób obrazuje działanie popularnych algorytmów, ułatwiając przyswajanie wiedzy technicznej.
+                Autorska aplikacja, która uczy, tłumaczy i w przystępny sposób obrazuje działanie popularnych
+                algorytmów, ułatwiając przyswajanie wiedzy technicznej.
               </p>
             </div>
-            
+
             <div class="mt-6 space-y-5 flex flex-col h-full justify-end">
               <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">HTML / CSS</span>
-                <span class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">JavaScript</span>
-                <span class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">UI / UX</span>
+                <span
+                  class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">HTML
+                  / CSS</span>
+                <span
+                  class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">JavaScript</span>
+                <span
+                  class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">UI
+                  / UX</span>
               </div>
-              <a href="#" class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white hover:text-sky-500 dark:hover:text-sky-400 transition-colors mt-auto">
+              <a href="https://dariabulka1-debug.github.io/algorytmy/"
+                class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white hover:text-sky-500 dark:hover:text-sky-400 transition-colors mt-auto"
+                target="_blank" rel="noreferrer">
                 Zobacz projekt <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
             </div>
@@ -433,28 +518,39 @@ const developer = {
         </div>
 
         <!-- Project 3: Portfolio Website -->
-        <div class="glass-card rounded-3xl overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col h-full border-slate-200/60 dark:border-slate-800/80">
+        <div
+          class="glass-card rounded-3xl overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col h-full border-slate-200/60 dark:border-slate-800/80">
           <div class="h-56 relative overflow-hidden flex items-center justify-center bg-slate-100 dark:bg-slate-800">
-            <img src="./zielonek.png" alt="Księga Znaku Zielonek" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <img src="./zielonek.png" alt="Księga Znaku Zielonek"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
           </div>
           <div class="p-6 flex flex-col justify-between flex-grow">
             <div class="space-y-3">
-              <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
+              <h3
+                class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
                 Księga Znaku "Zielonek"
               </h3>
               <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed font-light">
-                Kompleksowa księga znaku opracowana dla marki Zielonek. Projekt obejmował zaprojektowanie logo oraz zdefiniowanie zasad identyfikacji wizualnej, od typografii po paletę barw.
+                Kompleksowa księga znaku opracowana dla marki Zielonek. Projekt obejmował zaprojektowanie logo oraz
+                zdefiniowanie zasad identyfikacji wizualnej, od typografii po paletę barw.
               </p>
             </div>
-            
+
             <div class="mt-6 space-y-5 flex flex-col h-full justify-end">
               <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Branding</span>
-                <span class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Logo Design</span>
-                <span class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Illustrator / Figma</span>
+                <span
+                  class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Branding</span>
+                <span
+                  class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Logo
+                  Design</span>
+                <span
+                  class="text-[10px] font-bold text-sky-500 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">Illustrator
+                  / Figma</span>
               </div>
-              <a href="#" class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white hover:text-sky-500 dark:hover:text-sky-400 transition-colors mt-auto">
+              <a href="https://www.figma.com/design/Sl9krx2R0ZVi6UwjF0t6T6/Untitled?node-id=0-1&t=IoYNrBVd2T0vzzVy-1"
+                class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white hover:text-sky-500 dark:hover:text-sky-400 transition-colors mt-auto"
+                target="_blank" rel="noreferrer">
                 Zobacz projekt <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
             </div>
@@ -465,7 +561,7 @@ const developer = {
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="max-w-4xl mx-auto px-6 py-24 md:py-32 scroll-mt-20" x-data="{ 
+    <section id="contact" class="max-w-4xl mx-auto px-6 py-20 md:py-28 scroll-mt-20 reveal-section" x-data="{ 
       name: '', 
       email: '', 
       message: '', 
@@ -480,48 +576,57 @@ const developer = {
         }
       }
     }">
-      <div class="glass-card rounded-3xl p-10 md:p-12 border-slate-200/60 dark:border-slate-800/80 shadow-xl relative overflow-hidden">
-        
+      <div
+        class="glass-card rounded-3xl p-10 md:p-12 border-slate-200/60 dark:border-slate-800/80 shadow-xl relative overflow-hidden">
+
         <!-- Glow inside form -->
-        <div class="absolute -bottom-10 -right-10 w-44 h-44 rounded-full bg-indigo-500/10 dark:bg-indigo-500/20 blur-[50px] pointer-events-none"></div>
-        
+        <div
+          class="absolute -bottom-10 -right-10 w-44 h-44 rounded-full bg-indigo-500/10 dark:bg-indigo-500/20 blur-[50px] pointer-events-none">
+        </div>
+
         <div class="text-center max-w-xl mx-auto space-y-4">
           <p class="text-sky-500 font-semibold uppercase tracking-widest text-xs">Kontakt</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Napiszmy coś razem!</h2>
-          <p class="text-slate-500 text-sm font-light">Masz pomysł na projekt, szukasz praktykanta lub po prostu chcesz porozmawiać o frontendzie? Napisz wiadomość!</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Porozmawiajmy o współpracy</h2>
+          <p class="text-slate-500 text-sm font-light">Masz pomysł na projekt lub chcesz porozmawiać o współpracy? Napisz wiadomość!</p>
         </div>
 
         <div class="grid md:grid-cols-12 gap-8 mt-12 items-center">
-          
+
           <!-- Contact Info Links -->
           <div class="md:col-span-5 space-y-6">
             <div class="flex items-center gap-4 group">
-              <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center group-hover:bg-sky-500 group-hover:text-white transition-all duration-300">
+              <div
+                class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center group-hover:bg-sky-500 group-hover:text-white transition-all duration-300">
                 <i data-lucide="mail" class="w-5 h-5"></i>
               </div>
               <div>
                 <p class="text-sm text-slate-500 dark:text-slate-400 font-medium mb-1">E-mail</p>
-                <a href="mailto:daria.bulka@gmail.com" class="text-lg font-extrabold text-slate-900 dark:text-white hover:text-sky-500 dark:hover:text-sky-400 transition-colors">daria.bulka@gmail.com</a>
+                <a href="mailto:daria.bulka@gmail.com"
+                  class="text-lg font-extrabold text-slate-900 dark:text-white hover:text-sky-500 dark:hover:text-sky-400 transition-colors">daria.bulka@gmail.com</a>
               </div>
             </div>
 
             <div class="flex items-center gap-4 group">
-              <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+              <div
+                class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
                 <i data-lucide="github" class="w-5 h-5"></i>
               </div>
               <div>
                 <p class="text-xs text-slate-400 font-medium">GitHub</p>
-                <a href="https://github.com" target="_blank" class="text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-indigo-500 transition-colors">github.com/dariabulka</a>
+                <a href="https://github.com" target="_blank"
+                  class="text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-indigo-500 transition-colors">github.com/dariabulka</a>
               </div>
             </div>
 
             <div class="flex items-center gap-4 group">
-              <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-all duration-300">
+              <div
+                class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-all duration-300">
                 <i data-lucide="linkedin" class="w-5 h-5"></i>
               </div>
               <div>
                 <p class="text-xs text-slate-400 font-medium">LinkedIn</p>
-                <a href="https://linkedin.com" target="_blank" class="text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-blue-500 transition-colors">linkedin.com/in/dariabulka</a>
+                <a href="https://linkedin.com" target="_blank"
+                  class="text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-blue-500 transition-colors">linkedin.com/in/dariabulka</a>
               </div>
             </div>
           </div>
@@ -529,9 +634,8 @@ const developer = {
           <!-- Contact Form UI -->
           <div class="md:col-span-7">
             <form @submit.prevent="submitForm()" class="space-y-4">
-              <div x-show="submitted" 
-                   x-transition 
-                   class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/20 text-emerald-500 text-sm font-medium flex items-center gap-3">
+              <div x-show="submitted" x-transition
+                class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/20 text-emerald-500 text-sm font-medium flex items-center gap-3">
                 <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
                 Wiadomość została wysłana pomyślnie! Dziękuję za kontakt.
               </div>
@@ -539,24 +643,24 @@ const developer = {
               <div class="grid grid-cols-2 gap-4">
                 <div class="space-y-1">
                   <label class="text-xs font-semibold text-slate-400 dark:text-slate-500">Imię</label>
-                  <input type="text" x-model="name" required placeholder="Twoje imię" 
-                         class="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500 dark:focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-slate-900 dark:text-white transition-all">
+                  <input type="text" x-model="name" required placeholder="Twoje imię"
+                    class="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500 dark:focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-slate-900 dark:text-white transition-all">
                 </div>
                 <div class="space-y-1">
                   <label class="text-xs font-semibold text-slate-400 dark:text-slate-500">E-mail</label>
-                  <input type="email" x-model="email" required placeholder="Twój e-mail" 
-                         class="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500 dark:focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-slate-900 dark:text-white transition-all">
+                  <input type="email" x-model="email" required placeholder="Twój e-mail"
+                    class="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500 dark:focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-slate-900 dark:text-white transition-all">
                 </div>
               </div>
 
               <div class="space-y-1">
                 <label class="text-xs font-semibold text-slate-400 dark:text-slate-500">Wiadomość</label>
-                <textarea x-model="message" required rows="4" placeholder="Cześć Daria, mam ciekawy projekt..." 
-                          class="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500 dark:focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-slate-900 dark:text-white transition-all resize-none"></textarea>
+                <textarea x-model="message" required rows="4" placeholder="Cześć Daria, mam ciekawy projekt..."
+                  class="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500 dark:focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-slate-900 dark:text-white transition-all resize-none"></textarea>
               </div>
 
-              <button type="submit" 
-                      class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-600 text-white py-3.5 rounded-xl font-medium shadow-md shadow-sky-500/10 hover:shadow-lg hover:shadow-sky-500/20 hover:scale-[1.01] active:scale-95 transition-all duration-300">
+              <button type="submit"
+                class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-600 text-white py-3.5 rounded-xl font-medium shadow-md shadow-sky-500/10 hover:shadow-lg hover:shadow-sky-500/20 hover:scale-[1.01] active:scale-95 transition-all duration-300">
                 <span>Wyślij wiadomość</span>
                 <i data-lucide="send" class="w-4 h-4"></i>
               </button>
@@ -572,15 +676,34 @@ const developer = {
 
   <!-- FOOTER -->
   <footer class="border-t border-slate-200/50 dark:border-slate-900 py-10 text-center relative z-10">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
+    <div
+      class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
       <div class="flex items-center gap-2">
-        <div class="w-6 h-6 rounded-lg bg-sky-500 flex items-center justify-center text-white font-bold text-xs">DB</div>
+        <div class="w-6 h-6 rounded-lg bg-sky-500 flex items-center justify-center text-white font-bold text-xs">DB
+        </div>
         <p class="font-medium text-slate-700 dark:text-slate-300">Daria Bułka</p>
       </div>
       <p>© 2026 Daria Bułka — Portfolio. Projekt zaliczeniowy.</p>
-      <p class="text-xs text-slate-400">Zbudowano za pomocą <span class="text-sky-400">Tailwind CSS</span> & <span class="text-indigo-400">Alpine.js</span></p>
+      <p class="text-xs text-slate-400">Zbudowano za pomocą <span class="text-sky-400">Tailwind CSS</span> & <span
+          class="text-indigo-400">Alpine.js</span></p>
     </div>
   </footer>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.reveal-section').forEach(el => revealObserver.observe(el));
+    });
+  </script>
+
 </body>
+
 </html>
